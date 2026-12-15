@@ -51,21 +51,26 @@ const rpc = async (f, datos) => {
   const r = await fetch('https://vxussjdcoxxyfwgokymx.supabase.co/rest/v1/rpc/' + f, { method: 'POST', signal: AbortSignal.timeout(15000), headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
   if (!r.ok) throw Object.assign(new Error(f), { status: r.status }); return r.json();
 };
-// Sistema de quien visita: el programa es solo para Windows, así que desde otro equipo se ofrece mandarse el enlace.
+// Sistema de quien visita: primero va la descarga de su sistema; desde un teléfono o una Mac se ofrece mandarse el enlace.
 const ua = navigator.userAgent, sistema = /Android/i.test(ua) ? 'teléfono' : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'teléfono' : /Windows/i.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : 'Linux';
 document.documentElement.dataset.sistema = sistema;
-if (sistema !== 'Windows') {
-  const aqui = sistema === 'teléfono' ? 'Estás en un teléfono' : 'Estás en ' + sistema;
-  $('#sistema').textContent = `Dos meses gratis. ${aqui}: el programa se instala en una computadora con Windows 10 u 11 que tenga Holyrics.`;
-  document.querySelectorAll('.donde').forEach(p => { p.textContent = `${aqui}. El archivo se abre en Windows 10 u 11: ${sistema === 'teléfono' ? 'entra a esta página desde esa computadora' : 'descárgalo aquí y pásalo por USB, o entra a esta página desde esa computadora'}.`; });
+const sirve = sistema === 'Windows' || sistema === 'Linux';
+if (sistema === 'Linux') {
+  $('.principal').textContent = 'Descargar para Linux'; $('.en-linux').hidden = false; $('.en-windows').hidden = true;
+  document.querySelectorAll('.bajar').forEach(p => { const [w, l] = p.children; w.className = 'enlace'; l.className = 'boton'; p.prepend(l); });
+  document.querySelectorAll('.donde').forEach(p => { p.textContent = 'Archivo .deb para Ubuntu 22.04, Linux Mint 21, Debian 12 o más nuevos.'; });
+} else if (!sirve) {
+  const aqui = sistema === 'teléfono' ? 'Estás en un teléfono' : 'Estás en una Mac'; $('.principal').textContent = 'Descargar';
+  $('#sistema').textContent = `Dos meses gratis. ${aqui}: el programa se instala en una computadora con Windows o Linux que tenga Holyrics.`;
+  document.querySelectorAll('.donde').forEach(p => { p.textContent = `${aqui}. Entra a esta página desde la computadora donde lo vas a instalar.`; });
 }
 const mostrar = async (codigo, iglesia, vence) => {
   const l = $('#lista-prueba'); l.querySelector('h2').textContent = 'Listo, ' + iglesia + '.'; l.querySelector('output').textContent = codigo;
   $('#hasta').textContent = vence ? 'Tu prueba dura hasta el ' + new Date(vence + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Este es el código de tu iglesia:' : 'Este es el código de tu iglesia:';
   $('#pedir').hidden = true; l.hidden = false; l.focus({ preventScroll: true }); $('#prueba').scrollIntoView();
-  const otro = $('.otro-equipo'); otro.hidden = sistema === 'Windows';
+  const otro = $('.otro-equipo'); otro.hidden = sirve;
   otro.querySelector('button').onclick = () => {
-    const texto = `Himnarios Pantalla para ${iglesia}. Código: ${codigo}. Se descarga en la computadora con Windows desde`, url = location.origin + location.pathname;
+    const texto = `Himnarios Pantalla para ${iglesia}. Código: ${codigo}. Se descarga en la computadora desde`, url = location.origin + location.pathname;
     if (navigator.share) navigator.share({ title: 'Himnarios Pantalla', text: texto, url }).catch(() => { /* lo canceló */ });
     else location.href = 'mailto:?subject=' + encodeURIComponent('Himnarios Pantalla') + '&body=' + encodeURIComponent(texto + ' ' + url);
   };
