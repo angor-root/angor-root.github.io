@@ -54,19 +54,16 @@ const rpc = async (f, datos) => {
 // Sistema de quien visita: el programa es solo para Windows, así que desde otro equipo se ofrece mandarse el enlace.
 const ua = navigator.userAgent, sistema = /Android/i.test(ua) ? 'teléfono' : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'teléfono' : /Windows/i.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : 'Linux';
 document.documentElement.dataset.sistema = sistema;
-if (sistema === 'teléfono') { $('#sistema').textContent = 'Dos meses gratis. Se instala en una computadora con Windows; desde aquí puedes pedir el código.'; }
-else if (sistema !== 'Windows') $('#sistema').textContent = `Estás en ${sistema}. El programa es para Windows 10 u 11, con Holyrics instalado.`;
-const instalador = fetch('Himnarios-Pantalla.exe', { method: 'HEAD' }).then(r => r.ok, () => false);   // la página ofrece descargar solo cuando el archivo ya está
-instalador.then(hay => {
-  if (!hay || sistema === 'teléfono') { $('.portada .boton').textContent = 'Pedir la prueba gratis'; $('header .boton').textContent = 'Probar'; }
-  $('.con-descarga').hidden = !hay;
-});
+if (sistema !== 'Windows') {
+  const aqui = sistema === 'teléfono' ? 'Estás en un teléfono' : 'Estás en ' + sistema;
+  $('#sistema').textContent = `Dos meses gratis. ${aqui}: el programa se instala en una computadora con Windows 10 u 11 que tenga Holyrics.`;
+  document.querySelectorAll('.donde').forEach(p => { p.textContent = `${aqui}. El archivo se abre en Windows 10 u 11: ${sistema === 'teléfono' ? 'entra a esta página desde esa computadora' : 'descárgalo aquí y pásalo por USB, o entra a esta página desde esa computadora'}.`; });
+}
 const mostrar = async (codigo, iglesia, vence) => {
   const l = $('#lista-prueba'); l.querySelector('h2').textContent = 'Listo, ' + iglesia + '.'; l.querySelector('output').textContent = codigo;
   $('#hasta').textContent = vence ? 'Tu prueba dura hasta el ' + new Date(vence + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Este es el código de tu iglesia:' : 'Este es el código de tu iglesia:';
   $('#pedir').hidden = true; l.hidden = false; l.focus({ preventScroll: true }); $('#prueba').scrollIntoView();
-  const a = l.querySelector('.bajar a'), hay = await instalador; a.nextElementSibling.hidden = hay;
-  const aqui = sistema === 'Windows', otro = $('.otro-equipo'); a.hidden = !hay || sistema === 'teléfono'; a.classList.toggle('quieto', !aqui); otro.hidden = aqui;
+  const otro = $('.otro-equipo'); otro.hidden = sistema === 'Windows';
   otro.querySelector('button').onclick = () => {
     const texto = `Himnarios Pantalla para ${iglesia}. Código: ${codigo}. Se descarga en la computadora con Windows desde`, url = location.origin + location.pathname;
     if (navigator.share) navigator.share({ title: 'Himnarios Pantalla', text: texto, url }).catch(() => { /* lo canceló */ });
