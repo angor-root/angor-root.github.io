@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Himnarios Pantalla: los himnos del culto en Holyrics, con un clic</title>
+<meta name="description" content="Pone en Holyrics todos los himnos del culto con un clic: en orden, con la letra y el coro. Dos meses gratis, para Windows.">
+<link rel="canonical" href="https://angor-root.github.io/himnarios-for-screen/"><link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://angor-root.github.io/himnarios-for-screen/">
+<meta property="og:title" content="Todos los himnos del culto, al instante y con un clic."><meta property="og:description" content="Pone en Holyrics todos los himnos del culto con un clic: en orden, con la letra y el coro. Dos meses gratis, para Windows.">
+<meta property="og:image" content="https://angor-root.github.io/himnarios-for-screen/og.jpg"><meta name="theme-color" content="#ffffff">
+<link rel="preload" as="font" type="font/woff2" href="hanken.woff2" crossorigin><link rel="stylesheet" href="sitio.css"><script src="sitio.js" defer></script></head>
+<body>
+<a class="salta" href="#contenido">Ir al contenido</a>
+<header><div class="ancho"><a class="marca" href="./"><img src="icono.svg" width="22" height="22" alt="">Himnarios <span>Pantalla</span></a>
+  <nav><a href="#escena">Cómo funciona</a><a href="#necesitas">Qué necesitas</a><a href="#preguntas">Preguntas</a><a class="boton chico" href="#prueba">Descargar</a></nav></div></header>
+
+<main id="contenido">
+<section class="portada ancho">
+  <h1>Todos los himnos del culto, <span>al instante y con un clic.</span></h1>
+  <p>Presentamos Himnarios Pantalla, un programa para Windows que pone en Holyrics los himnos del domingo: en orden, con la letra completa y el coro en su lugar.</p>
+  <p class="acciones"><a class="boton" href="#prueba">Descargar la prueba gratis</a><a class="enlace" href="#codigo" id="ir-codigo">Ya tengo un código</a></p>
+  <p class="nota" id="sistema">Dos meses gratis. Windows 10 u 11, con Holyrics instalado.</p>
+</section>
+
+<section id="escena" aria-label="De la pantalla del programa al templo">
+  <div class="fija"><div class="cuadro"><div class="plano"><img class="fondo" src="escena/000.webp" width="1920" height="1080" alt="Un templo de día, con la congregación de pie. En la computadora está el programa con la lista del domingo y, al frente, la letra proyectada." fetchpriority="high"><canvas aria-hidden="true"></canvas>
+    <img class="pared" src="proyeccion.webp" alt=""><img class="pc" src="lista.webp" alt=""><img class="pc" src="mandada.webp" alt=""></div></div>
+    <div class="pies"><p>La lista del domingo te aparece en la computadora.</p><p>Tocas «Mandar a Holyrics».</p><p>Y ya se puede cantar.</p></div></div>
+</section>
+
+<section class="claro" id="lista"><div class="ancho dos">
+  <div><h2>Arma la lista escribiendo números.</h2><p>193, Enter. 228, Enter. Si no te acuerdas del número, escribe una palabra del título. Y si tu grupo ya hizo la lista en el teléfono, no tienes que armar nada.</p><p class="nota">Pruébalo aquí con 193, 228 o «gracia».</p></div>
+  <div class="demo"><form id="demo"><label class="oculto" for="q">Número o título</label><input id="q" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Número o título" enterkeyhint="done"><ul id="sug" role="listbox" aria-label="Himnos encontrados" hidden></ul></form>
+    <p class="dia">Domingo</p><ol id="orden" aria-live="polite"><li><b>187</b><span>Al mundo paz</span></li></ol><p id="vacio" hidden>Ese no está en esta muestra. En el programa hay más de 2000.</p></div>
+</div></section>
+
+<section class="claro sin-arriba"><div class="ancho"><div class="texto"><h2>El coro vuelve después de cada estrofa.</h2><p>El programa arma las diapositivas: primero el título, luego cada estrofa y el coro otra vez. Las estrofas largas se reparten en varias, para que la letra se vea grande.</p></div></div>
+  <div class="tira" tabindex="0" role="group" aria-label="Diapositivas de Venid, fieles todos">
+    <figure><p class="tit">Venid, fieles todos<br>193 HM</p></figure>
+    <figure><p>Venid, fieles todos, a Belén marchemos,<br>De gozo triunfantes, henchidos de amor,<br>Y al Rey de los cielos humilde le veremos.</p></figure>
+    <figure class="coro"><p>Coro: Venid, adoremos, venid, adoremos,<br>Venid, adoremos a Cristo el Señor.</p></figure>
+    <figure><p>Cantad jubilosas, celestes criaturas;<br>Resuenen los cielos con vuestra canción:<br>¡Al Dios bondadoso, gloria en las alturas!</p></figure>
+    <figure class="coro"><p>Coro: Venid, adoremos, venid, adoremos,<br>Venid, adoremos a Cristo el Señor.</p></figure>
+  </div></section>
+
+<section><div class="ancho dos al-reves">
+  <img class="captura" src="correccion.webp" width="1540" height="594" loading="lazy" alt="Tarjeta con un verso antes y después de corregirlo, la firma de Ana Rojas y los botones para compartir la corrección.">
+  <div><h2>¿Había un error en la letra?</h2><p>Corrígelo en Holyrics, como siempre. El programa se da cuenta y la próxima vez que mandes ese himno ya sale bien.</p><p>También nos llega a nosotros, con tu nombre, para revisarla y que les sirva a las demás iglesias. Si prefieres no compartirla, toca «Solo para nuestra iglesia».</p></div>
+</div></section>
+
+<section class="sin-arriba"><div class="ancho dos">
+  <div><h2>Cambias de computadora y sigues.</h2><p>Entras con Google y aparecen tu iglesia y las listas de tu grupo. La cuenta es opcional: con el código de tu iglesia también funciona.</p></div>
+  <img class="captura" src="cuenta.webp" width="1352" height="944" loading="lazy" alt="Ventana Cuenta con el nombre, la iglesia, la fecha de la prueba, el grupo y el botón Salir de esta PC.">
+</div></section>
+
+<section class="claro" id="necesitas"><div class="ancho"><h2>Qué necesitas</h2>
+  <dl class="datos"><dt>Una computadora</dt><dd>Con Windows 10 u 11. La misma donde proyectan sirve.</dd>
+  <dt>Holyrics</dt><dd>Versión 2.25 o más nueva. Funciona con la gratuita.</dd>
+  <dt>Internet</dt><dd>Para traer las letras. Lo que ya mandaste se queda en Holyrics aunque se corte.</dd>
+  <dt>Un teléfono Android</dt><dd>Solo si quieren hacer las listas en grupo, con la app <a href="../himnarios/">Himnarios</a>.</dd></dl>
+  <h3>Los himnarios que trae</h3><p>Celebremos su Gloria, Himnario Majestuoso, Himnario Bautista, Himnos de Gracia, Repertorio Jóvenes Impacto, Completo en Ti y Piensa en Él. Son más de 2000 himnos.</p></div></section>
+
+<section class="claro sin-arriba" id="preguntas"><div class="ancho"><h2>Preguntas</h2>
+  <details><summary>¿Reemplaza a Holyrics?</summary><p>No. Holyrics sigue proyectando. Himnarios Pantalla le pone la lista y la letra.</p></details>
+  <details><summary>¿Borra lo que ya tenía en la lista de Holyrics?</summary><p>Cambia los himnos y los títulos del culto anterior por los nuevos. Los videos, las imágenes y los audios se quedan. Si quieres conservar todo, se desmarca una casilla.</p></details>
+  <details><summary>¿Y si piden un himno a último minuto?</summary><p>Escribes el número y lo agregas al final de la lista, sin tocar lo que ya está en Holyrics.</p></details>
+  <details><summary>¿Y si se cae internet?</summary><p>Lo que ya mandaste sigue en Holyrics. Para mandar letras nuevas sí hace falta conexión.</p></details>
+  <details><summary>¿Cuesta trabajo conectarlo?</summary><p>Son cuatro pasos dentro de Holyrics, una sola vez. El programa te muestra cada uno.</p></details>
+  <details><summary>¿Qué pasa cuando terminan los dos meses?</summary><p>El programa deja de mandar himnos hasta que se renueve. No se cobra nada solo, porque no pedimos tarjeta. Diez días antes te avisa.</p></details>
+</div></section>
+
+<section id="prueba"><div class="ancho">
+  <div id="pedir" class="dos">
+    <div><h2>Pruébalo dos meses gratis.</h2><p>Llena el formulario y en ese momento recibes el código de tu iglesia<span class="con-descarga"> y la descarga</span>. Un código sirve para todas las computadoras de la iglesia.</p>
+      <form id="f-codigo" class="campos"><label for="codigo">¿Ya tienes un código?</label><div class="junto"><input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="HIMNOS-0000-0000" required><button class="boton quieto">Entrar</button></div><p class="error" role="alert"></p></form></div>
+    <form id="f-prueba" class="campos hoja">
+      <label>Tu nombre<input name="nombre" autocomplete="name" minlength="2" maxlength="80" required></label>
+      <label>Iglesia<input name="iglesia" autocomplete="organization" minlength="2" maxlength="100" required></label>
+      <label>Ciudad y país<input name="ciudad" minlength="2" maxlength="80" required></label>
+      <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+      <label>WhatsApp <small>(opcional)</small><input name="whatsapp" type="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\) \-]{6,24}" title="Solo números, por ejemplo +51 999 888 777"></label>
+      <label class="oculto" aria-hidden="true">No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label>
+      <button class="boton">Recibir el código</button><p class="error" role="alert"></p>
+      <p class="nota">Usamos estos datos para darte la prueba y escribirte si hace falta. No los compartimos. <a href="../himnarios/privacidad.html">Privacidad</a></p>
+    </form>
+  </div>
+  <div id="lista-prueba" tabindex="-1" hidden>
+    <h2></h2><p id="hasta"></p>
+    <p class="codigo"><output></output><button class="boton quieto" type="button">Copiar</button></p>
+    <p class="nota">Guárdalo: el programa te lo pide la primera vez.</p>
+    <p class="bajar"><a class="boton" href="Himnarios-Pantalla.exe" download hidden>Descargar para Windows</a><span hidden>La descarga para Windows todavía no está publicada. Guarda tu código y vuelve a esta página para bajarla, o escríbenos a <a href="mailto:calebchurata@gmail.com">calebchurata@gmail.com</a>.</span></p>
+    <p class="otro-equipo" hidden><button class="boton" type="button">Enviar a mi computadora</button></p>
+    <ol class="pasos"><li><b>Abre el instalador.</b> Windows puede mostrar un aviso azul porque el programa es nuevo. Toca «Más información» y luego «Ejecutar de todas formas».</li><li><b>Escribe tu código.</b></li><li><b>Conecta Holyrics.</b> El programa te muestra los cuatro pasos.</li><li><b>Busca un himno y toca «Mandar a Holyrics».</b></li></ol>
+  </div>
+</div></section>
+</main>
+<footer><div class="ancho"><p>Holyrics es un programa de sus propios autores. Himnarios Pantalla es un proyecto aparte.</p><nav><a href="../himnarios/">La app Himnarios</a><a href="../himnarios/privacidad.html">Privacidad</a><a href="mailto:calebchurata@gmail.com">calebchurata@gmail.com</a></nav></div></footer>
+</body></html>
